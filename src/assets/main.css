@@ -1,0 +1,35 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  letter-spacing: -.025rem;
+  font-family: Arial, 'serif';
+  padding: 1%;
+  height: 100vh;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+.list-item {
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 1px solid #ccc;
+  box-shadow: 0 0 2px rgba(0,0,0,.1);
+  background: white;
+}
+
+.btn {
+  border-radius: 100rem;
+}
+
+.controller {
+  --bs-gutter-x: 0;
+}
