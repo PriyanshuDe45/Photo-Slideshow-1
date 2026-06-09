@@ -69,7 +69,7 @@ watch(currentIndex, () => {
     <!--    Theme A-->
     <div v-if="theme=== 'a'">
       <img :src="currentImage.src" class="main-image">
-      <h2>{{ currentImage.name }}</h2>
+      <h2 class="caption"> {{ currentImage.name }}</h2>
     </div>
 
 
@@ -80,7 +80,7 @@ watch(currentIndex, () => {
       </transition>
 
       <transition name="slide-b" mode="out-in">
-        <h2 :key="currentIndex.src" style="transition-delay: 0.3s"> {{ currentImage.name }}</h2>
+        <h2 class="caption" :key="currentIndex.src" style="transition-delay: 0.3s"> {{ currentImage.name }}</h2>
       </transition>
     </div>
 
@@ -91,7 +91,7 @@ watch(currentIndex, () => {
         <img :src="currentImage.src" :key="currentIndex" class="main-image">
       </transition>
 
-      <span class="caption">
+      <h2 class="caption">
         <transition name="slide-c" mode="out-in" v-for="(word,idx) in currentImage.name.split(' ')"
                     :key="currentIndex + idx">
 
@@ -99,37 +99,40 @@ watch(currentIndex, () => {
             {{ word }}
           </span>
         </transition>
-      </span>
+      </h2>
     </div>
 
 <!--    Theme D-->
 
     <div v-if="theme === 'd'">
-      <transition name="slide-d" mode="out-in" v-for="image in themeDPile" :key="image.id +image.deg">
-        <div class="polaroid" :style="{transform : `translate(-50%, -50%) rotate (${image.deg}deg)`}">
-          <img :src="image.src">
-          <div class="polaroid-caption">{{image.name}}</div>
-        </div>
-      </transition>
+      <template v-for="image in themeDPile" :key="image.id + image.deg">
+        <transition name="slide-d" appear mode="out-in">
+          <div class="polaroid" :style="{transform : `translate(-50%, -50%) rotate(${image.deg}deg)`}">
+            <img :src="image.src">
+            <div class="polaroid-caption">{{image.name}}</div>
+          </div>
+        </transition>
+      </template>
     </div>
 
 
 <!--    Theme E-->
 
+=
     <div v-if="theme === 'e'" class="theme-e-container">
-      <transition mode="out-in" name="door-left">
+      <transition mode="out-in" appear name="door-left">
         <div class="half left-side" :key="currentIndex">
           <img :src="currentImage.src" class="main-image">
         </div>
       </transition>
 
-      <transition mode="out-in" name="door-right">
+      <transition mode="out-in" appear name="door-right">
         <div class="half right-side" :key="currentIndex">
           <img :src="currentImage.src" class="main-image">
         </div>
       </transition>
 
-      <transition mode="out-in" name="new-image">
+      <transition mode="out-in" appear name="new-image">
         <div class="half" :key="currentIndex">
           <img :src="currentImage.src" class="main-image">
         </div>
@@ -141,6 +144,7 @@ watch(currentIndex, () => {
       <transition name="slide-f" mode="out-in">
         <img :src="currentImage.src" :key="currentIndex" class="main-image">
       </transition>
+      <h2 class="caption"> {{ currentImage.name }}</h2>
     </div>
 
   </div>
@@ -152,6 +156,8 @@ watch(currentIndex, () => {
 .slideshow-container {
   overflow: hidden;
   position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 .slide-b-enter-active,
@@ -179,6 +185,17 @@ watch(currentIndex, () => {
   transform: translateY(-100%);
 }
 
+.caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 10px 20px;
+  background: white;
+  color: black;
+  border-radius: 0 1rem 0 1rem;
+  margin: 0;
+  z-index: 50;
+}
 
 .polaroid{
   position: absolute;
@@ -208,10 +225,15 @@ watch(currentIndex, () => {
 .slide-d-enter-active{
   transition: all .5s ease;
 }
-.slide-d-enter-from{
- transform: translate(-150%,-50%) rotate(0deg) ;
- }
+.slide-d-enter-from {
+  margin-left: -140%;
+}
 
+.main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 .theme-e-container{
   perspective: 1000px;
@@ -237,13 +259,13 @@ watch(currentIndex, () => {
 }
 
 
-.door-left-leave-active, .door-right-left-active, .new-image-enter-active{
+.door-left-leave-active, .door-right-leave-active, .new-image-enter-active{
   transition : all 1s ease-in-out;
 }
 
 .door-left-leave-to { transform: rotateY(140deg);}
 .door-right-leave-to { transform: rotateY(-140deg);}
-.new-image-enter-from { transform: rotateZ(-1000deg);}
+.new-image-enter-from { transform: translateZ(-10000px);}
 
 
 .slide-f-enter-active, .slide-f-leave-active {
@@ -252,7 +274,7 @@ watch(currentIndex, () => {
 .slide-f-enter-from {
   opacity: 0;
   transform: scale(1.3);
-  filer: blur(10px);
+  filter: blur(10px);
 }
 
 .slide-f-leave-to {
