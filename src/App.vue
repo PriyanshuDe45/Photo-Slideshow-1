@@ -1,43 +1,41 @@
 <script setup>
+import ControllerPanel from "@/components/ControllerPanel.vue";
+import SlideShow from "@/components/SlideShow.vue";
 import {ref} from "vue";
 
-const images = ref([]);
+const slideArea = ref(null);
 
-function fileDropImageLoad(e) {
-  const files = e.dataTransfer.files;
-  for (let i = 0; i < files.length; i++) {
-    const imageUrl = URL.createObjectURL(files[i]);
-    images.value.push({src: imageUrl, name: generateCaption(files[i].name)});
+
+function fullScreenToggle() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else {
+    slideArea.value.requestFullscreen();
   }
-}
-
-function fileImageLoad(e) {
-  const files = e.target.files;
-  for (let i = 0; i < files.length; i++) {
-    const imageUrl = URL.createObjectURL(files[i]);
-    images.value.push({src: imageUrl, name: generateCaption(files[i].name)});
-  }
-}
-
-function generateCaption(caption) {
-  return caption.replace(/\.jpeg|\.jpg|\.png|\.gif/, '')
-      .split(/[\s\-_]/)
-      .map(word => word[0].toUpperCase() + word.slice(1))
-      .join(' ');
-
 }
 </script>
 
 <template>
-  <input type="file" multiple @input="fileImageLoad">
+  <div class="container-fluid vh-100 p-4 bg-secondary">
+    <div class="row h-100 g-4">
 
-  <div class="drop-area" @drop.prevent="fileDropImageLoad" @dragover.prevent></div>
+
+      <div class="col-8 h-100 position-relative bg-dark rounded-4 overflow-hidden shadow-lg" ref="slideArea">
+
+        <button class="btn btn-outline-light position-absolute top-0 end-0 m-3" style="z-index:100;"
+                @click="fullScreenToggle">Fullscreen
+        </button>
+        <SlideShow/>
+      </div>
+      <div class="col h-100 bg-white rounded-4 shadow-lg p-4" style="overflow-y:auto;">
+        <ControllerPanel/>
+      </div>
+
+    </div>
+
+
+  </div>
 </template>
 
 <style scoped>
-.drop-area {
-  background-color: lightgray;
-  height: 50vh;
-  width: 100vh;
-}
 </style>
